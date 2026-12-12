@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shiza 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+iframe {
+  width: 100%;
+  height: 100vh;
+  border: none;6
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="./images/abc.mp3" type="audio/mpeg">
+</audio>
+
+<iframe id="pageFrame" src="Untitled-1.html"></iframe>
+
+<script>
+const music = document.getElementById("bgMusic");
+window.startMusic = function() {
+    music.play();
+};
+
+window.nextPage = function(page) {
+    document.getElementById("pageFrame").src = page;
+};
+
+</script>
+
+</body>
+</html>

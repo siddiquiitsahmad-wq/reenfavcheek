@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO'S HER ?? 💕</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(160deg, #fde2e4, #e0e7ff);
+  color: #333;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.floating {
+  position: fixed;
+  top: -10%;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px white;
+  animation: sparkle 2.5s infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 50px 20px 80px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.vinyl {
+  font-size: 70px;
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+h1 {
+  font-size: 3em;
+  color: #ff5f9e;
+  margin: 20px 0;
+}
+
+.message {
+  width: 100%;
+  margin: 30px auto;
+  font-size: 1.15em;
+  background: rgba(255,255,255,0.7);
+  padding: 25px;
+  border-radius: 25px;
+  min-height: 300px;
+  text-align: left;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.next-btn {
+  margin-top: 30px;
+  padding: 12px 30px;
+  font-size: 1.1em;
+  background: #ff5f9e;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.next-btn:hover {
+  background: #ff3f8b;
+}
+
+@media(max-width:600px) {
+  h1 { font-size: 2em; }
+  .vinyl { font-size: 55px; }
+
+  .message {
+    font-size: 1em;
+    padding: 18px;
+    min-height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="abc.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+
+<div class="container">
+
+  <div class="vinyl">💿</div>
+
+  <h1>UMHH FOR YOU !!! ?</h1>
+
+  <div class="message" id="typing"></div>
+  <a href="Untitled-2.html" class="next-btn">
+   Next ➜</a>
+
+</div>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function () {
+  music.play().catch(error => {
+    console.log("Music could not play:", error);
+  });
+}, { once: true });
+
+let i = 0;
+
+const text = `Happpyyy b,day To Reen 
+There are moments in life when words feel profoundly inadequate to capture the true magnitude of what is residing within our hearts. Yet, I feel a burning compulsion to try, to map out the contours of my appreciation for someone who has fundamentally brightened my online world. Reen, you are simply the most amazing best friend I have ever encountered.
+It is not merely a matter of surface qualities though you are undeniably awesome supportive and wonderful in every sense of the word It runs much deeper than that. You possess an innate grace that commands respect and friendship without ever trying to Whenever I see your messages pop up or think of our chats I realize how perfectly you align with the kind of genuine connection my life needed You are, without a single doubt, my absolute favorite person to talk to.
+Every single day, my mind drifts back to our conversations like a compass finding true north. I find myself pausing in the middle of routine tasks, caught completely off guard by a sudden memory of your humor or the comfort of your advice. And in those quiet interludes, a profound sense of happiness washes over me
+You are the one who’s always been there for me When i need you most
+Your digital presence alone possesses a magical quality that has completely transformed my internal landscape. I often catch myself wondering what kind of wonderful energy you brought into my life, because feeling lonely has become entirely obsolete. Every time I think about our friendship, my heart responds with an instinctive, warm appreciation.
+Why, Reen? Why are you so consistently kind, so wonderfully radiant, and so deeply embedded in my daily consciousness? It defies simple online distance. You have become my reliable anchor in a world that often feels chaotic and overwhelming. I look at my life now, and I genuinely cannot imagine my daily routine without you in it
+Our late Nights chit chats you And me and infinite happiness 
+You me Johan and Inshal we all are so good wen we talk together on call 
+That time was so unforgettable 
+Let me make something entirely clear, Reen, so that there is never a shadow of doubt in your mind. No
+matter what happens, no matter what distance or busy schedules try to cross our path, I am never going to
+let our friendship fade away.
+Life can be unpredictable, testing our patience and bending our resolve in unexpected ways. But my
+commitment to being your best friend stands like an iron fortress. You are too rare, too valuable, and too
+deeply cherished for me to ever willingly let you slip out of my life.
+This is a promise written into the core of my being. Whatever comes our way, I will stand firm, holding
+onto the incredible bond we share, ensuring that you always know you have a steadfast defender and
+companion in me.`;
+
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typing").textContent += text.charAt(i);
+    i++;
+    setTimeout(typeText, 30);
+  }
+}
+
+typeText();
+
+/* Floating Emojis */
+
+const emojis = ["💖","✨","🌸","💫","🦋","💕","💗"];
+
+for (let j = 0; j < 35; j++) {
+  let f = document.createElement("div");
+
+  f.className = "floating";
+  f.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.fontSize = (18 + Math.random() * 22) + "px";
+  f.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+  document.body.appendChild(f);
+}
+
+/* Sparkles */
+
+for (let j = 0; j < 30; j++) {
+  let s = document.createElement("div");
+
+  s.className = "sparkle";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.animationDelay = Math.random() * 2 + "s";
+
+  document.body.appendChild(s);
+}
+
+</script>
+
+
+
+
+
+</body>
+</html>
+
+
+
